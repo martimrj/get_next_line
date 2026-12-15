@@ -6,39 +6,58 @@
 /*   By: majesus <majesus@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:22:37 by majesus           #+#    #+#             */
-/*   Updated: 2026/12/11 15:40:18 by majesus          ###   ########.fr       */
+/*   Updated: 2026/12/15 19:05:28 by majesus          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-# include "get_next_line.h"
+#include "get_next_line.h"
 
-int	get_next_line(int fd, char **line)
+char	*get_next_line(int fd)
 {
-	char stored[BUFFER_SIZE + 1];
-	int						i;
-	char				*temp;
-	static char			   *s;
+	static char	*s;
+	char		*line;
 
-	if (fd < 0 || line == NULL)
-		return (-1);
-	i = read(fd, stored, BUFFER_SIZE);
-	while (i > 0)
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
+	s = read_join(s, fd);
+	if (!s)
+		return (NULL);
+	line = extract_line(s);
+	if (!line)
 	{
-		stored[i] = '\0';
-		if (s == NULL)
-			return (extract_line(s));
-		temp = ...(s, stored);
-		if (!temp)
-			return (-1);
 		free(s);
-		s = temp;
-
-		if (...(s, '\n'))
-			break;
+		s = NULL;
+		return (NULL);
 	}
-	if (i < 0)
-		return (-1);
-	if (i == 0 && (s == NULL || s[0] == '\0' ))
-		return (0);
-	return (extract_line);
+	s = keep_rest(s);
+	return (line);
+}
+
+char	*keep_rest(char *s)
+{
+	char	*rest;
+	size_t	i;
+	size_t	j;
+
+	i = 0;
+	while (s[i] && s[i] != '\n')
+		i++;
+	if (!s[i] || !s[i + 1])
+	{
+		free(s);
+		return (NULL);
+	}
+	i++;
+	rest = malloc(ft_strlen(s) - i + 1);
+	if (!rest)
+	{
+		free(s);
+		return (NULL);
+	}
+	j = 0;
+	while (s[i])
+		rest[j++] = s[i++];
+	rest[j] = '\0';
+	free(s);
+	return (rest);
 }
