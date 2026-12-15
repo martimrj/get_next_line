@@ -6,7 +6,7 @@
 /*   By: majesus <majesus@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 18:24:17 by majesus           #+#    #+#             */
-/*   Updated: 2026/12/11 16:21:17 by majesus          ###   ########.fr       */
+/*   Updated: 2026/12/14 19:33:51 by majesus          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,18 +29,23 @@ Le o ficheiro e mete o no buffer temporario
 char	*read_join(char *s, int fd)
 {
 	char	*stored;
+	char	*temp;
 	int		i;
 
 	stored = NULL;
+	temp = NULL;
 	if (fd < 0 || !stored)
 		return (-1);
 	i = 0;
 	while (s[i] != '\n')
 	{
-
+		stored[i] = s[i];
+		i++;
 	}
-
-
+	temp = s;
+	free(s);
+	s = temp + stored;
+	return (s);
 }
 
 char	*extract_line(char *s)
