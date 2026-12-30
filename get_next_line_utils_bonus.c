@@ -10,8 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-
-#include "get_next_line.h"
+#include "get_next_line_bonus.h"
 
 size_t	ft_strlen(char *s)
 {
@@ -95,26 +94,20 @@ char	*read_join(char *s, int fd)
 	return (s);
 }
 
-char	*extract_line(char *s)
+char	*ft_substr(char *s, size_t start, size_t len)
 {
-	char	*line;
+	char	*sub;
 	size_t	i;
 
-	if (!s || !s[0])
+	sub = malloc(len + 1);
+	if (!sub)
 		return (NULL);
 	i = 0;
-	while (s[i] && s[i] != '\n')
-		i++;
-	if (s[i] == '\n')
-		i++;
-	line = malloc(i + 1);
-	if (!line)
-		return (NULL);
-	line[i] = '\0';
-	while (i > 0)
+	while (i < len && s[start + i])
 	{
-		i--;
-		line[i] = s[i];
+		sub[i] = s[start + i];
+		i++;
 	}
-	return (line);
+	sub[i] = '\0';
+	return (sub);
 }

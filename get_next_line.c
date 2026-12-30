@@ -16,48 +16,22 @@ char	*get_next_line(int fd)
 {
 	static char	*s;
 	char		*line;
+	char		*rest;
+	char		*nl;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	s = read_join(s, fd);
 	if (!s)
 		return (NULL);
-	line = extract_line(s);
-	if (!line)
-	{
-		free(s);
-		s = NULL;
-		return (NULL);
-	}
-	s = keep_rest(s);
-	return (line);
-}
-
-char	*keep_rest(char *s)
-{
-	char	*rest;
-	size_t	i;
-	size_t	j;
-
-	i = 0;
-	while (s[i] && s[i] != '\n')
-		i++;
-	if (!s[i] || !s[i + 1])
-	{
-		free(s);
-		return (NULL);
-	}
-	i++;
-	rest = malloc(ft_strlen(s) - i + 1);
-	if (!rest)
-	{
-		free(s);
-		return (NULL);
-	}
-	j = 0;
-	while (s[i])
-		rest[j++] = s[i++];
-	rest[j] = '\0';
+	nl = ft_strchr(s, '\n');
+	if (!nl)
+		nl = s + ft_strlen(s) - 1;
+	line = ft_substr(s, 0, nl - s + 1);
+	rest = NULL;
+	if (nl[1])
+		rest = ft_substr(s, nl - s + 1, ft_strlen(nl + 1));
 	free(s);
-	return (rest);
+	s = rest;
+	return (line);
 }

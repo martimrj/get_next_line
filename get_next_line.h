@@ -22,11 +22,10 @@
 # endif
 
 char	*get_next_line(int fd);
-char	*keep_rest(char *s);
 size_t	ft_strlen(char *s);
 char	*ft_strjoin(char *s1, char *s2);
 char	*ft_strchr(char *s, int c);
 char	*read_join(char *s, int fd);
-char	*extract_line(char *s);
+char	*ft_substr(char *s, size_t start, size_t len);
 
 #endif
