@@ -24,30 +24,30 @@ size_t	ft_strlen(char *s)
 	return (i);
 }
 
-char	*ft_strjoin(char *s1, char *s2)
+char	*ft_grow(char *s, size_t len, size_t *cap)
 {
-	char	*res;
+	char	*new;
 	size_t	i;
-	size_t	j;
 
-	res = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
-	if (!res)
+	if (s && len + BUFFER_SIZE + 1 <= *cap)
+		return (s);
+	while (*cap < len + BUFFER_SIZE + 1)
+		*cap *= 2;
+	new = malloc(*cap);
+	if (!new)
 	{
-		free(s1);
+		free(s);
 		return (NULL);
 	}
 	i = 0;
-	while (s1 && s1[i])
+	while (i < len)
 	{
-		res[i] = s1[i];
+		new[i] = s[i];
 		i++;
 	}
-	j = 0;
-	while (s2[j])
-		res[i++] = s2[j++];
-	res[i] = '\0';
-	free(s1);
-	return (res);
+	new[i] = '\0';
+	free(s);
+	return (new);
 }
 
 char	*ft_strchr(char *s, int c)
@@ -67,31 +67,31 @@ char	*ft_strchr(char *s, int c)
 
 char	*read_join(char *s, int fd)
 {
-	char	*buffer;
+	size_t	len;
+	size_t	cap;
 	ssize_t	bytes;
 
-	buffer = malloc(BUFFER_SIZE + 1);
-	bytes = 1;
-	if (!buffer)
-		bytes = -1;
-	while (bytes > 0 && !ft_strchr(s, '\n'))
+	len = ft_strlen(s);
+	cap = len + 1;
+	if (ft_strchr(s, '\n'))
+		return (s);
+	while (1)
 	{
-		bytes = read(fd, buffer, BUFFER_SIZE);
-		if (bytes > 0)
-		{
-			buffer[bytes] = '\0';
-			s = ft_strjoin(s, buffer);
-			if (!s)
-				bytes = -1;
-		}
+		s = ft_grow(s, len, &cap);
+		if (!s)
+			return (NULL);
+		bytes = read(fd, s + len, BUFFER_SIZE);
+		if (bytes <= 0)
+			break ;
+		s[len + bytes] = '\0';
+		if (ft_strchr(s + len, '\n'))
+			break ;
+		len += bytes;
 	}
-	free(buffer);
-	if (bytes < 0)
-	{
-		free(s);
-		return (NULL);
-	}
-	return (s);
+	if (bytes >= 0 && s[0])
+		return (s);
+	free(s);
+	return (NULL);
 }
 
 char	*ft_substr(char *s, size_t start, size_t len)

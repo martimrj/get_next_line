@@ -23,7 +23,7 @@
 
 char	*get_next_line(int fd);
 size_t	ft_strlen(char *s);
-char	*ft_strjoin(char *s1, char *s2);
+char	*ft_grow(char *s, size_t len, size_t *cap);
 char	*ft_strchr(char *s, int c);
 char	*read_join(char *s, int fd);
 char	*ft_substr(char *s, size_t start, size_t len);
